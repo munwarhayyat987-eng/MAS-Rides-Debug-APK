@@ -1,0 +1,6 @@
+{
+  "name": "MAS Rides",
+  "description": "Your Ride, Your Way. Complete ride-hailing platform for Pakistan with Passenger booking, fare negotiation, Driver dispatch, Google Maps GPS tracking, 15% commission ledger, and Super Admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,282 @@
+{
+  "entities": {
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Authorized Super Admin or staff account record",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Admin verified email" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "OPS_STAFF", "FINANCE_STAFF"] },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["email", "role", "displayName", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "MAS Rides user account profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "role": { "type": "string", "enum": ["PASSENGER", "DRIVER", "ADMIN"] },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED", "BLOCKED"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ur"] },
+        "photoUri": { "type": "string" },
+        "ratingSum": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "phoneNumber", "role", "accountStatus", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "DriverProfile": {
+      "title": "DriverProfile",
+      "description": "Private driver KYC, documents, vehicle info and financial summary",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "cnicNumber": { "type": "string" },
+        "cnicFrontUri": { "type": "string" },
+        "cnicBackUri": { "type": "string" },
+        "licenseNumber": { "type": "string" },
+        "licenseFrontUri": { "type": "string" },
+        "licenseBackUri": { "type": "string" },
+        "licenseExpiry": { "type": "string" },
+        "vehicleCategory": { "type": "string", "enum": ["BIKE", "AUTO"] },
+        "vehicleRegNumber": { "type": "string" },
+        "vehicleModel": { "type": "string" },
+        "vehicleColor": { "type": "string" },
+        "vehicleDocUri": { "type": "string" },
+        "vehicleFrontUri": { "type": "string" },
+        "vehicleRearUri": { "type": "string" },
+        "vehicleSideUri": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["SUBMITTED", "PENDING_VERIFICATION", "UNDER_REVIEW", "APPROVED", "REJECTED", "SUSPENDED", "BLOCKED"] },
+        "rejectionReason": { "type": "string" },
+        "online": { "type": "boolean" },
+        "currentLat": { "type": "number" },
+        "currentLng": { "type": "number" },
+        "totalRides": { "type": "integer" },
+        "completedRides": { "type": "integer" },
+        "cancelledRides": { "type": "integer" },
+        "rejectedRequests": { "type": "integer" },
+        "totalDistanceKm": { "type": "number" },
+        "totalGrossFarePkr": { "type": "integer" },
+        "totalEarningsPkr": { "type": "integer" },
+        "totalCommissionPkr": { "type": "integer" },
+        "paidCommissionPkr": { "type": "integer" },
+        "remainingCommissionPkr": { "type": "integer" },
+        "ratingSum": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["driverId", "fullName", "phoneNumber", "cnicNumber", "licenseNumber", "licenseExpiry", "vehicleCategory", "vehicleRegNumber", "vehicleModel", "vehicleColor", "verificationStatus", "online", "createdAt", "updatedAt"]
+    },
+    "ActiveDriver": {
+      "title": "ActiveDriver",
+      "description": "Public non-PII live location record for online approved drivers",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "vehicleCategory": { "type": "string", "enum": ["BIKE", "AUTO"] },
+        "vehicleRegNumber": { "type": "string" },
+        "ratingAvg": { "type": "number" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "online": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["driverId", "displayName", "vehicleCategory", "vehicleRegNumber", "ratingAvg", "lat", "lng", "online", "updatedAt"]
+    },
+    "Ride": {
+      "title": "Ride",
+      "description": "Ride booking record with pickup/destination coordinates, route, fare negotiation and commission snapshot",
+      "type": "object",
+      "properties": {
+        "rideCode": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "passengerPhone": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverVehicleReg": { "type": "string" },
+        "vehicleCategory": { "type": "string", "enum": ["BIKE", "AUTO"] },
+        "pickupAddress": { "type": "string" },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "destinationAddress": { "type": "string" },
+        "destinationLat": { "type": "number" },
+        "destinationLng": { "type": "number" },
+        "routePolyline": { "type": "string" },
+        "distanceKm": { "type": "number" },
+        "estimatedMinutes": { "type": "integer" },
+        "actualDurationMinutes": { "type": "integer" },
+        "proposedFarePkr": { "type": "integer" },
+        "agreedFarePkr": { "type": "integer" },
+        "commissionRateSnapshot": { "type": "number" },
+        "commissionAmountPkr": { "type": "integer" },
+        "driverEarningPkr": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "ONLINE"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "VERIFIED", "REFUNDED"] },
+        "status": { "type": "string", "enum": ["REQUESTED", "DRIVER_ASSIGNED", "DRIVER_ARRIVING", "STARTED", "COMPLETED", "CANCELLED"] },
+        "cancellationReason": { "type": "string" },
+        "driverLat": { "type": "number" },
+        "driverLng": { "type": "number" },
+        "passengerRating": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rideCode", "passengerId", "passengerName", "driverId", "vehicleCategory", "pickupAddress", "pickupLat", "pickupLng", "destinationAddress", "destinationLat", "destinationLng", "distanceKm", "estimatedMinutes", "proposedFarePkr", "agreedFarePkr", "commissionRateSnapshot", "commissionAmountPkr", "driverEarningPkr", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "RideOffer": {
+      "title": "RideOffer",
+      "description": "Driver acceptance or counter-offer for a ride request",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverRating": { "type": "number" },
+        "vehicleCategory": { "type": "string", "enum": ["BIKE", "AUTO"] },
+        "vehicleModel": { "type": "string" },
+        "vehicleRegNumber": { "type": "string" },
+        "etaMinutes": { "type": "integer" },
+        "offeredFarePkr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rideId", "passengerId", "driverId", "driverName", "driverRating", "vehicleCategory", "vehicleModel", "vehicleRegNumber", "etaMinutes", "offeredFarePkr", "status", "createdAt", "updatedAt"]
+    },
+    "CommissionTransaction": {
+      "title": "CommissionTransaction",
+      "description": "Immutable per-ride commission ledger entry",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string" },
+        "rideCode": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "grossFarePkr": { "type": "integer" },
+        "commissionRateSnapshot": { "type": "number" },
+        "commissionAmountPkr": { "type": "integer" },
+        "driverEarningPkr": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "ONLINE"] },
+        "status": { "type": "string", "enum": ["ACCRUED", "PARTIALLY_PAID", "PAID"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rideId", "rideCode", "driverId", "driverName", "grossFarePkr", "commissionRateSnapshot", "commissionAmountPkr", "driverEarningPkr", "paymentMethod", "status", "createdAt"]
+    },
+    "DriverPayment": {
+      "title": "DriverPayment",
+      "description": "Driver commission settlement or partial payment record",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "amountPkr": { "type": "integer" },
+        "method": { "type": "string", "enum": ["CASH_SETTLEMENT", "ONLINE_TRANSFER", "JAZZCASH", "EASYPAISA", "BANK"] },
+        "reference": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "VERIFIED", "REJECTED"] },
+        "recordedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["driverId", "driverName", "amountPkr", "method", "reference", "status", "recordedByUid", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Dynamic platform settings managed by Super Admin",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "announcementText": { "type": "string" },
+        "bannerVisible": { "type": "boolean" },
+        "commissionPercent": { "type": "number" },
+        "minFarePkr": { "type": "integer" },
+        "maxFarePkr": { "type": "integer" },
+        "bikePerKmPkr": { "type": "integer" },
+        "autoPerKmPkr": { "type": "integer" },
+        "minBookingDistanceKm": { "type": "number" },
+        "passengerRegistrationEnabled": { "type": "boolean" },
+        "driverRegistrationEnabled": { "type": "boolean" },
+        "driverApprovalRequired": { "type": "boolean" },
+        "bikeEnabled": { "type": "boolean" },
+        "autoEnabled": { "type": "boolean" },
+        "bookingsEnabled": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "emergencyStop": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "defaultLanguage": { "type": "string", "enum": ["en", "ur"] },
+        "operatingHours": { "type": "string" },
+        "serviceCities": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "tagline", "commissionPercent", "minFarePkr", "maxFarePkr", "bikePerKmPkr", "autoPerKmPkr", "bookingsEnabled", "maintenanceMode", "emergencyStop", "defaultLanguage", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable audit trail of admin actions",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetPath": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminEmail", "action", "targetPath", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": "AdminAccount",
+      "description": "Authorized admin accounts"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Passenger, driver, and admin user profiles"
+    },
+    "/drivers/{driverId}": {
+      "schema": "DriverProfile",
+      "description": "Private driver KYC, vehicle details, documents, and commission balance"
+    },
+    "/active_drivers/{driverId}": {
+      "schema": "ActiveDriver",
+      "description": "Public non-PII live driver markers for online approved drivers"
+    },
+    "/rides/{rideId}": {
+      "schema": "Ride",
+      "description": "All ride bookings with coordinates, route info, negotiation, and commission snapshot"
+    },
+    "/rides/{rideId}/offers/{offerId}": {
+      "schema": "RideOffer",
+      "description": "Driver fare acceptance and counter-offer subcollection"
+    },
+    "/commission_transactions/{txId}": {
+      "schema": "CommissionTransaction",
+      "description": "Immutable per-ride commission ledger entries"
+    },
+    "/driver_payments/{paymentId}": {
+      "schema": "DriverPayment",
+      "description": "Driver commission settlement records"
+    },
+    "/app_settings/{settingId}": {
+      "schema": "AppSettings",
+      "description": "Global dynamic platform settings (doc ID: global)"
+    },
+    "/admin_logs/{logId}": {
+      "schema": "AdminLog",
+      "description": "Immutable admin activity and financial audit logs"
+    }
+  }
+}
